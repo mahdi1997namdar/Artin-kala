@@ -1,0 +1,643 @@
+
+@font-face {
+    font-family: 'IranYekan';
+    src: url('iranyekan/Qs_Iranyekan.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'IranYekan', sans-serif;
+}
+
+
+.logo{
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#search{
+    border: none;
+    text-align: right;
+    font-weight: 400;
+    color: #39464d;
+    font-size: 15px;
+    font-family: inherit;
+    padding: 0;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+}
+
+#search::placeholder{
+    color: #98a3a9;
+}
+
+header{
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    gap: 24px;
+    padding: 16px clamp(16px, 4vw, 48px);
+    min-height: 88px;
+    box-sizing: border-box;
+    background: #fff;
+    border-bottom: 1px solid #edf0f2;
+    box-shadow: 0 4px 18px rgba(34, 52, 60, 0.06);
+    position: relative;
+    z-index: 2;
+}
+
+.search-box{
+    display: flex;
+    direction: ltr;
+    align-items: center;
+    flex: 1;
+    max-width: 560px;
+    min-width: 160px;
+    height: 48px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid #e5eaed;
+    border-radius: 12px;
+    background: #f8fafb;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.search-box:focus-within{
+    border-color: #12b8b8;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(18, 184, 184, 0.12);
+}
+
+.search-box input:focus{
+    outline: none;
+}
+
+.search-box i{
+    margin-left: 12px;
+    color: #829098;
+    font-size: 16px;
+}
+
+.header-actions{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.header-actions button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.header-actions button:hover{
+    transform: translateY(-1px);
+}
+
+.header-actions button:focus-visible{
+    outline: 3px solid rgba(18, 184, 184, 0.28);
+    outline-offset: 2px;
+}
+
+.account button{
+    border-color: #e3e9ec;
+    background: #fff;
+    color: #536168;
+}
+
+.account button:hover{
+    border-color: #12b8b8;
+    color: #118f8f;
+}
+
+.login button{
+    color: #536168;
+    background: transparent;
+}
+
+.login button:hover{
+    background: #f2f7f8;
+}
+
+.login span{
+    color: #74838a;
+    font-size: 20px;
+}
+
+.cart button{
+    background: #10b8b8;
+    color: #fff;
+}
+
+.cart button:hover{
+    background: #079f9f;
+}
+
+.cart i{
+    color: inherit;
+}
+
+@media (max-width: 760px){
+    header{
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .logo{
+        order: 1;
+        height: 40px;
+    }
+
+    .header-actions{
+        order: 2;
+        gap: 4px;
+        margin-inline-start: auto;
+    }
+
+    .search-box{
+        order: 3;
+        flex: 1 0 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 430px){
+    .header-actions button{
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .header-actions{
+        gap: 2px;
+    }
+
+    .login button{
+        padding-inline: 6px;
+    }
+}
+
+.navigation{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: row;
+    border-bottom: 3px solid #ece8e8;
+    position: relative;
+}
+
+.navigation ul{
+    display: flex;
+    flex-direction: row-reverse;
+    list-style-type: none;
+    justify-content: flex-start;
+    justify-content: end;
+    width: 100%;
+}
+
+.navigation ul li a{
+    text-decoration: none;
+    padding: 10px 35px;
+    font-size: 14px;
+    font-weight:300;
+    color: rgb(143, 138, 138);
+}
+
+.navigation ul li a:hover{
+    background-color: rgb(13, 205, 205);
+    color: white;
+    border-radius: 5px;
+}
+
+.navigation .kkk{
+    color: rgb(3, 154, 3);
+}
+
+.dropdown{
+    position:relative;
+}
+
+.navigation .dropdown-content{
+    display: none;
+    position: absolute;
+    right: 0;
+    padding-right: 20px;
+    padding-left: 150px;
+    background-color: aliceblue;
+    margin: 0;
+    top: 100%;
+    min-width: 150px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.dropdown-content a{
+    display: block;
+}
+
+.dropdown:hover .dropdown-content{
+    display: block;
+    width: auto;
+    height: auto;
+}
+
+.dropdown:hover .dropdown-content a{
+    width: auto;
+    height: auto;
+}
+
+
+/* .iphone-dropdown{
+    display: none;
+    position: absolute;
+    width: 200px;
+    left: 100%;
+    top: 0;
+}
+
+.submenu:hover > .iphone-dropdown{
+    display: block;
+}
+
+.iphone-dropdown li{
+    display: block;
+} */
+
+/* iPhone dropdown container */
+/* Hide dropdowns by default */
+
+
+.img-carousel{
+    display: block;
+    margin: 20px 15px;
+    
+   
+}
+
+.img-carousel img{
+   border-radius: 10px;
+   width: 100%;
+   height: auto;
+ ;
+}
+
+.product-category{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.product-category a{
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+    align-items: center;
+    text-decoration: none;
+    color: rgb(100, 99, 99);
+    width: 170px;
+}
+
+.product-category a:hover img{
+    border: 1px solid lightblue;
+    border-radius: 5px;
+    transform: translate(1px, 2px);
+}
+
+.product-category a img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid transparent
+}
+
+.title{
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 0;
+    margin-right: 0px;
+    padding-bottom: 10px;
+}
+
+.title strong{
+    text-align: right;
+    color: rgb(105, 103, 103);
+    float: right;
+    font-size: 20px;
+}
+
+.title strong::before{
+    content: "";
+    width: 7cm;
+    height: 2px;
+    background-color: rgb(201, 199, 199);
+    margin-right: 10px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.applecarousel{
+    background-image: linear-gradient(to bottom, black, purple);
+    display: flex;
+    height: 350px;
+    margin-top: 85px;
+    gap: 10px;
+    flex-direction: row;
+    clear: both;
+}
+
+.applecarousel a{
+    display: inline-block;
+    height: 250px;
+    padding: 10px;
+    background-color: white;
+    width: 200px;
+    text-align: center;
+    margin-top: 20px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+}
+
+.applecarousel a:hover{
+    transform: translate(0, -5px);
+}
+
+.applecarousel a img{
+   width: 120px;
+   height: 150px;
+   object-fit: cover;
+} 
+
+.applecarousel a p{
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.iphone{
+    margin-top: 0;
+    margin-left: 30px;
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    display: inline-block;
+    vertical-align: top;
+    align-items: center;
+}
+
+.advertise{
+    /* width: 860px; */
+    display: flex;
+    margin: 0 auto;
+    margin-top: 20px;
+    gap: 20px;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.advertise a{
+    display: block;
+
+}
+
+.advertise img{
+    border-radius: 12px;
+    width: auto;
+    height: auto;
+}
+
+.laptopcarousel{
+    background-image: linear-gradient(to bottom, blue, lightblue);
+    display: flex;
+    height: 350px;
+    margin-top: 85px;
+    gap: 10px;
+    flex-direction: row;
+    clear: both;
+}
+
+.laptopcarousel a{
+    display: inline-block;
+    height: 250px;
+    padding: 10px;
+    background-color: white;
+    width: 200px;
+    text-align: center;
+    margin-top: 20px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+}
+
+.laptopcarousel a:hover{
+    transform: translate(0, -5px);
+}
+
+
+.laptopcarousel img{
+    width: 140px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.laptop{
+    width: 250px;          /* عرض تصویر */
+    height: 250px;         /* ارتفاع تصویر */
+    margin-left: 30px;     /* فاصله از سمت چپ */
+    object-fit: cover;     /* پر کردن فضا بدون تغییر نسبت تصویر */
+    display: block;        /* جلوگیری از فاصله زیر تصویر */
+}
+
+.fantasy{
+    margin-top: 30px;
+    display: flex;
+    gap: 30px;
+    width: auto;
+    margin-left: 20px;
+    /* width: 800px; */
+    border-bottom: 2px solid rgb(228, 217, 217);
+    padding-bottom: 20px;
+}
+
+.fantasy img{
+    border-radius: 12px;
+    width: auto;
+}
+
+.service{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.service .item{
+    align-items: center;
+    text-align: center;
+}
+
+.footer-widgets{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    background-color: rgb(229, 228, 228);
+    padding: 20px 50px;
+    border-radius: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.footer-widgets a{
+    text-align: right;
+    text-decoration: none;
+    color: rgb(40, 40, 40);
+}
+
+.footer-widgets .kkk{
+    color: rgb(6, 195, 6);
+}
+
+.costumor{
+    display: flex;
+    flex-direction: column;
+}
+
+.costumor h1 {
+    width: 100%;
+    margin-bottom: 10px; /* or whatever spacing you want */
+    text-align: right;
+}
+
+.costumor a {
+    display: block;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.discription{
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(44, 44, 44);
+}
+
+.numbers{
+    display: flex;
+    flex-direction: row;
+    gap: 80px;
+    text-align: center;
+    font-size: 21px;
+    justify-content: space-evenly;
+    /* margin-left: 60px;
+    margin-right: 60px;    */
+    background-color: rgb(229, 228, 228); 
+    border-radius: 3px;
+}
+
+.numbers a{
+    text-decoration: none;
+    text-align: center;
+    color: rgb(33, 33, 33);
+}
+
+.numbers a:hover{
+    color: gold;
+}
+
+.footer{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.footer img[src='aparat_1.jpg'],
+.footer img[src='instagram_1.jpg'],
+.footer img[src='WhatsApp_1.jpg'],
+.footer img[src='namads.png'],
+.footer img[src='ethadye_keshwari_1.jpg'],
+.footer img[src='samandehi_1.jpg']{
+    border: 1px solid rgb(165, 162, 162);
+    border-radius: 6px;
+}
+
+.footer img{
+    cursor: pointer;
+}
+
+.social{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.name{
+    display: flex;
+    text-align: center;
+}
+
+.atrinplus{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.atrinpay{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ux{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ux img[src="naz-2.png"]{
+    width: 80px;
+    border: 1px solid rgb(165, 162, 162);
+    border-radius: 6px;
+    height: 80px;
+}
+
+.mojavez{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mojavez img{
+    height: 80px;
+}
+
+.copyright{
+    text-align: center;
+    color: #bcbcbc;
+    font-size: 14px;
+}
+
+
+
